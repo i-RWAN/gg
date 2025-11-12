@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamer's Vault - Register/Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin:0; padding:0; font-family:'Roboto', sans-serif; }
+body {
+    min-height: 100vh;
+    display:flex; flex-direction:column;
+    background: linear-gradient(270deg, #0f0c29, #302b63, #24243e);
+    background-size: 600% 600%;
+    animation: gradientBG 15s ease infinite;
+    color:#fff;
+}
+@keyframes gradientBG {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 2rem; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(0,255,247,0.3);
+}
+.logo { font-family:'Orbitron', sans-serif; font-size:1.8rem; color:#00fff7; text-shadow:0 0 10px #00fff7; }
+nav ul { display:flex; gap:1.5rem; list-style:none; }
+nav ul li a { color:#fff; transition:0.3s; }
+nav ul li a.active, nav ul li a:hover { color:#00fff7; text-shadow:0 0 8px #00fff7; }
+
+.container { width:900px; max-width:95%; margin:auto; flex:1; display:flex; justify-content:center; align-items:center; perspective:1000px; }
+
+.card-wrapper { position: relative; width:100%; height:580px; }
+
+/* Cards */
+.auth-form {
+    position:absolute; width:100%; height:100%; border-radius:20px; padding:2rem;
+    background: rgba(255,255,255,0.05); border:2px solid rgba(0,255,247,0.5);
+    backdrop-filter: blur(15px); box-shadow:0 0 20px rgba(0,255,247,0.3);
+    display:flex; flex-direction:column; justify-content:center;
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out; backface-visibility:hidden;
+}
+.auth-form h2 { font-family:'Orbitron', sans-serif; color:#00fff7; text-align:center; margin-bottom:1rem; }
+.form-group { margin-bottom: 1rem; }
+label { display:block; margin-bottom:0.3rem; color:#00fff7; font-weight:700; }
+input { width:100%; padding:0.8rem 1rem; border-radius:12px; border:none; background: rgba(0,255,247,0.05); color:#fff; outline:none; font-size:1rem; }
+input:focus { box-shadow:0 0 10px #00fff7; }
+
+.cta-button { display:block; width:100%; padding:0.9rem; border:none; border-radius:12px; font-family:'Orbitron', sans-serif; font-size:1rem; cursor:pointer; transition:0.4s; margin-top:0.5rem; }
+.neon-red { background:#ff004f; box-shadow:0 0 10px #ff004f,0 0 20px #ff004f; color:#fff; }
+.neon-red:hover { box-shadow:0 0 20px #ff004f,0 0 40px #ff004f; transform:scale(1.05); }
+.neon-blue { background:#00fff7; box-shadow:0 0 10px #00fff7,0 0 20px #00fff7; color:#000; }
+.neon-blue:hover { box-shadow:0 0 20px #00fff7,0 0 40px #00fff7; transform:scale(1.05); }
+
+.switch-btn { background:none; border:none; color:#00fff7; cursor:pointer; text-decoration:underline; margin-top:1rem; }
+
+.register-form { transform: rotateY(0deg); opacity:1; z-index:2; }
+.login-form { transform: rotateY(-180deg); opacity:0; z-index:1; }
+.flipped .register-form { transform: rotateY(180deg); opacity:0; z-index:1; }
+.flipped .login-form { transform: rotateY(0deg); opacity:1; z-index:2; }
+
+.message-status { margin-top:1rem; text-align:center; font-weight:bold; font-size:1rem; }
+
+.strength-bar {
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    margin-top: 0.5rem;
+    background: rgba(255,255,255,0.1);
+    overflow: hidden;
+}
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+    background: #ff004f;
+}
+.feedback-text ul { list-style:none; margin-top:0.5rem; }
+.feedback-text li {
+    font-size: 0.9rem;
+    color:#aaa;
+    margin-bottom:0.2rem;
+}
+
+.captcha-box { display: flex; align-items: center; gap: 1rem; }
+.captcha-code {
+    background: rgba(0,255,247,0.1);
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-family: 'Orbitron', sans-serif;
+    color:#00fff7;
+    box-shadow: 0 0 10px rgba(0,255,247,0.3);
+}
+
+footer { text-align:center; padding:1.5rem; font-size:0.9rem; color:#00fff7; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); box-shadow:0 0 10px rgba(0,255,247,0.3); }
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">🎮 Gamer's Vault</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="products.html">🏷️ Products</a></li>
+            <li><a href="register.html" class="active">🔐 Register/Login</a></li>
+            <li><a href="cart.html">🛒 Cart</a></li>
+            <li><a href="contact.html">📧 Contact</a></li>
+            <li><a href="about.html">💡 About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card-wrapper" id="cardWrapper">
+        <!-- Register Form -->
+        <div class="auth-form register-form">
+            <h2>Create an Account</h2>
+            <form id="registrationForm" onsubmit="return validateRegistration(event)">
+                <div class="form-group"><label>Username</label><input type="text" id="reg-username" required></div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="reg-email" required>
+                    <div id="email-feedback" class="feedback-text">
+                        <ul>
+                            <li id="valid-email">❌ Enter a valid email (e.g., example@mail.com)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" required>
+                    <div class="strength-bar"><div id="strength-fill" class="strength-fill"></div></div>
+                    <div id="password-feedback" class="feedback-text">
+                        <ul>
+                            <li id="min-length">❌ Min 10 characters</li>
+                            <li id="uppercase">❌ Uppercase letter</li>
+                            <li id="lowercase">❌ Lowercase letter</li>
+                            <li id="number">❌ Number</li>
+                            <li id="special">❌ Special character</li>
+                            <li id="nospace">❌ No spaces</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="reg-confirm" required>
+                </div>
+
+                <button type="submit" class="cta-button neon-red">Register</button>
+            </form>
+            <button class="switch-btn" onclick="switchForm()">I Have An Account</button>
+            <p id="reg-message" class="message-status"></p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="auth-form login-form">
+            <h2>Login</h2>
+            <form onsubmit="return validateLogin(event)">
+                <div class="form-group"><label>Email</label><input type="email" id="login-email" required></div>
+                <div class="form-group"><label>Password</label><input type="password" id="login-password" required></div>
+
+                <div class="form-group">
+                    <label>Captcha</label>
+                    <div class="captcha-box">
+                        <span id="captcha-code" class="captcha-code"></span>
+                        <button type="button" onclick="generateCaptcha()" class="cta-button neon-blue" style="padding:0.5rem 1rem; width:auto;">↻</button>
+                    </div>
+                    <input type="text" id="captcha-input" placeholder="Enter captcha" required>
+                </div>
+
+                <button type="submit" class="cta-button neon-blue">Login</button>
+            </form>
+            <button class="switch-btn" onclick="switchForm()">New Account</button>
+            <p id="login-message" class="message-status"></p>
+        </div>
+    </div>
+</div>
+
+<footer>&copy; 2025 Gamer's Vault. All rights reserved. | Simple, Secure, Speedy.</footer>
+
+<script>
+function switchForm() { document.getElementById('cardWrapper').classList.toggle('flipped'); }
+
+// Password Strength
+function updatePasswordFeedback() {
+    const password = document.getElementById('reg-password').value;
+    const fill = document.getElementById('strength-fill');
+    const tests = {
+        minLength: password.length >= 10,
+        uppercase: /[A-Z]/.test(password),
+        lowercase: /[a-z]/.test(password),
+        number: /[0-9]/.test(password),
+        special: /[!@#$%^&*(),.?":{}|<>]/.test(password),
+        nospace: !/\s/.test(password)
+    };
+    let score = Object.values(tests).filter(Boolean).length;
+
+    for (let key in tests) {
+        const el = document.getElementById(key === "minLength" ? "min-length" : key);
+        el.textContent = tests[key] ? "✅ " + el.textContent.replace("❌ ","").replace("✅ ","") : "❌ " + el.textContent.replace("✅ ","").replace("❌ ","");
+    }
+
+    let width = (score / 6) * 100;
+    fill.style.width = width + "%";
+    if (score <= 2) fill.style.background = "#ff004f";
+    else if (score === 3 || score === 4) fill.style.background = "#ffae00";
+    else if (score === 5) fill.style.background = "#00ff90";
+    else fill.style.background = "#00fff7";
+}
+
+// Email Validation
+function updateEmailFeedback() {
+    const email = document.getElementById('reg-email').value.trim();
+    const isValid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+    const el = document.getElementById('valid-email');
+    el.textContent = isValid ? "✅ Valid email format" : "❌ Enter a valid email (e.g., example@mail.com)";
+}
+
+// Registration validation
+function validateRegistration(e) {
+    e.preventDefault();
+    const pass = document.getElementById('reg-password').value;
+    const confirm = document.getElementById('reg-confirm').value;
+    const email = document.getElementById('reg-email').value.trim();
+    const msg = document.getElementById('reg-message');
+
+    const emailValid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+    const passValid = pass.length >= 10 && /[A-Z]/.test(pass) && /[a-z]/.test(pass) && /[0-9]/.test(pass) &&
+                      /[!@#$%^&*(),.?":{}|<>]/.test(pass) && !/\s/.test(pass);
+
+    if (!emailValid) {
+        msg.textContent = "❌ Invalid email address";
+        msg.style.color = "#ff004f";
+        return false;
+    }
+    if (!passValid) {
+        msg.textContent = "❌ Password does not meet all requirements";
+        msg.style.color = "#ff004f";
+        return false;
+    }
+    if (pass !== confirm) {
+        msg.textContent = "❌ Passwords do not match";
+        msg.style.color = "#ff004f";
+        return false;
+    }
+
+    msg.textContent = "✅ Registration Successful!";
+    msg.style.color = "#00ff90";
+    return true;
+}
+
+// Captcha
+function generateCaptcha() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let code = "";
+    for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+    document.getElementById("captcha-code").textContent = code;
+}
+
+function validateLogin(e) {
+    e.preventDefault();
+    const input = document.getElementById("captcha-input").value.trim();
+    const actual = document.getElementById("captcha-code").textContent.trim();
+    const msg = document.getElementById("login-message");
+
+    if (input.toUpperCase() === actual.toUpperCase()) {
+        msg.textContent = "✅ Login Successful (Simulated)";
+        msg.style.color = "#00ff90";
+    } else {
+        msg.textContent = "❌ Incorrect Captcha";
+        msg.style.color = "#ff004f";
+        generateCaptcha();
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    generateCaptcha();
+    document.getElementById("reg-password").addEventListener("input", updatePasswordFeedback);
+    document.getElementById("reg-email").addEventListener("input", updateEmailFeedback);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamer's Vault - About</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Roboto', sans-serif; }
+body {
+    min-height:100vh;
+    background: linear-gradient(270deg, #0f0c29, #302b63, #24243e);
+    background-size: 600% 600%;
+    animation: gradientBG 15s ease infinite;
+    color:#fff;
+}
+@keyframes gradientBG {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%;}}
+
+header {
+    padding:1rem 0;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 15px rgba(0,255,247,0.3);
+}
+
+.header-content {
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.logo {
+    font-family:'Orbitron', sans-serif;
+    font-size:1.8rem;
+    color:#00fff7;
+    text-shadow:0 0 10px #00fff7;
+}
+
+nav ul {
+    display:flex;
+    gap:1.5rem;
+    list-style:none;
+}
+
+nav ul li a {
+    color:#fff;
+    text-decoration:none;
+    padding:0.5rem 0;
+    display:block;
+    transition:0.3s;
+}
+
+nav ul li a.active,
+nav ul li a:hover {
+    color:#00fff7;
+    text-shadow:0 0 8px #00fff7;
+    border-bottom: 2px solid #00fff7;
+}
+
+/* Mobile responsive */
+@media (max-width:768px){
+    .header-content{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    nav ul{
+        flex-direction: column;
+        gap:0.5rem;
+        width: 100%;
+    }
+}
+
+/* --- About Section --- */
+.about-section {
+    padding:6rem 1rem;
+    text-align:center;
+}
+
+.about-section h2 {
+    font-family:'Orbitron', sans-serif;
+    font-size:2.5rem;
+    color:#00fff7;
+    text-shadow:0 0 20px #00fff7;
+    margin-bottom:1.5rem;
+    animation: neonPulse 1.5s infinite alternate;
+}
+
+.about-section h3 {
+    font-family:'Orbitron', sans-serif;
+    font-size:1.5rem;
+    color:#ff004f;
+    text-shadow:0 0 15px #ff004f;
+    margin-top:2rem;
+    margin-bottom:1rem;
+    animation: neonPulseRed 1.5s infinite alternate;
+}
+
+.about-section p {
+    font-size:1.1rem;
+    margin-bottom:1.5rem;
+    color:#ccc;
+    line-height:1.7;
+}
+
+@keyframes neonPulse {0%{text-shadow:0 0 5px #00fff7,0 0 10px #00fff7;}100%{text-shadow:0 0 20px #00fff7,0 0 40px #00fff7;}}
+@keyframes neonPulseRed {0%{text-shadow:0 0 5px #ff004f,0 0 10px #ff004f;}100%{text-shadow:0 0 20px #ff004f,0 0 40px #ff004f;}}
+
+footer {
+    text-align:center;
+    padding:1.5rem;
+    font-size:0.9rem;
+    color:#00fff7;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 10px rgba(0,255,247,0.3);
+}
+.icon { font-style: normal; margin-right: 5px; }
+/* Add to your existing CSS */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1; /* takes remaining space between header and footer */
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <h1 class="logo">🎮 Gamer's Vault</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html"><span class="icon">🏠</span>Home</a></li>
+                <li><a href="products.html"><span class="icon">🏷️</span>Products</a></li>
+                <li><a href="register.html"><span class="icon">🔐</span>Register/Login</a></li>
+                <li><a href="cart.html"><span class="icon">🛒</span>Cart</a></li>
+                <li><a href="contact.html"><span class="icon">📧</span>Contact</a></li>
+                <li><a href="about.html" class="active"><span class="icon">💡</span>About</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+<section class="about-section">
+    <div class="container">
+        <h2>Our Mission: Powering Your Game</h2>
+        <p>Welcome to <strong>Gamer's Vault</strong>, your ultimate destination for digital game recharge cards. We understand the thrill of the game and the urgency of getting back into the action. That's why we specialize in providing instant, reliable, and secure access to cards for the world's most popular titles: <strong>Roblox</strong>, <strong>Call of Duty</strong>, and <strong>PUBG</strong>.</p>
+        
+        <h3>🛡️ Trust and Security</h3>
+        <p>Trust is our foundation. We employ industry-leading security measures (including strong user registration enforced on our site) to ensure every transaction is safe. All card codes are verified and delivered instantly, so you can focus on dominating your next match, not worrying about your purchase.</p>
+
+        <h3>🚀 Customer Reliability</h3>
+        <p>Our commitment to speed and reliability sets us apart. With 24/7 customer support and a seamless checkout process, we guarantee a smooth experience from start to finish. Join thousands of satisfied gamers who rely on Gamer's Vault for their in-game currency needs.</p>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Gamer's Vault. All rights reserved. | Simple, Secure, Speedy.</p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamer's Vault - Cart</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Roboto', sans-serif; }
+html, body { height:100%; }
+body {
+    display:flex; flex-direction:column; min-height:100vh;
+    background: linear-gradient(270deg, #0f0c29, #302b63, #24243e);
+    background-size:600% 600%; animation: gradientBG 15s ease infinite; color:#fff;
+}
+@keyframes gradientBG {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%;}}
+
+.container { width:95%; max-width:1200px; margin:auto; }
+
+header {
+    background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+    box-shadow:0 0 15px rgba(0,255,247,0.3); padding:1rem 0;
+}
+.header-content { display:flex; justify-content:space-between; align-items:center; padding:0 2rem; }
+.logo { font-family:'Orbitron', sans-serif; font-size:1.8rem; color:#00fff7; text-shadow:0 0 10px #00fff7; flex-shrink:0; }
+
+nav ul { display:flex; gap:1.5rem; list-style:none; flex-wrap:wrap; justify-content:flex-end; }
+nav ul li a { color:#fff; text-decoration:none; transition:0.3s; padding:0.5rem 0; display:block; }
+nav ul li a.active, nav ul li a:hover { color:#00fff7; text-shadow:0 0 8px #00fff7; border-bottom:2px solid #00fff7; }
+
+main { flex:1; padding:4rem 1rem; animation: fadeInUp 1s ease forwards; }
+
+h2 { font-family:'Orbitron', sans-serif; color:#00fff7; text-shadow:0 0 20px #00fff7; margin-bottom:1rem; }
+h3 { font-family:'Orbitron', sans-serif; color:#00fff7; text-shadow:0 0 12px #00fff7; margin-bottom:1rem; }
+
+.cta-button {
+    padding:1rem 2rem; border:none; border-radius:15px; font-family:'Orbitron', sans-serif; font-size:1rem;
+    cursor:pointer; box-shadow:0 0 20px #00fff7,0 0 40px #00fff7; transition:0.4s;
+}
+.cta-button.neon-green { background:#00ff90; color:#000; }
+.cta-button.neon-green:hover { transform:scale(1.05); box-shadow:0 0 30px #00ff90,0 0 60px #00ff90; }
+.cta-button.clear-button { background:#ff004f; color:#fff; box-shadow:0 0 20px #ff004f,0 0 40px #ff004f; }
+.cta-button.clear-button:hover { transform:scale(1.05); box-shadow:0 0 30px #ff004f,0 0 60px #ff004f; }
+
+.cart-items { display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; margin-top:2rem; }
+
+.cart-card {
+    background: rgba(255,255,255,0.05); border:2px solid rgba(0,255,247,0.5);
+    backdrop-filter: blur(15px); border-radius:20px; box-shadow:0 0 20px rgba(0,255,247,0.3);
+    text-align:center; padding:1rem; transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    animation: floatCard 3s ease-in-out infinite alternate;
+}
+.cart-card:hover { transform: translateY(-5px) scale(1.02); box-shadow:0 0 30px rgba(0,255,247,0.6); }
+
+.cart-card img { width:80px; height:auto; margin-bottom:0.5rem; }
+.cart-card h4 { font-family:'Orbitron', sans-serif; color:#00fff7; text-shadow:0 0 8px #00fff7; margin:0.5rem 0; }
+.cart-card p { color:#ccc; margin:0.3rem 0; }
+.cart-card .price { font-weight:bold; color:#fff; margin-bottom:0.5rem; }
+.cart-card .remove-button { padding:0.5rem 1rem; border:none; border-radius:12px; font-family:'Orbitron', sans-serif; cursor:pointer; font-size:0.9rem; background:#ff004f; color:#fff; box-shadow:0 0 10px #ff004f,0 0 20px #ff004f; transition:0.3s; }
+.cart-card .remove-button:hover { transform:scale(1.05); box-shadow:0 0 20px #ff004f,0 0 40px #ff004f; }
+
+.cart-summary { margin-top:2rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+
+footer {
+    text-align:center; padding:1.5rem; font-size:0.9rem; color:#00fff7;
+    background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+    box-shadow:0 0 10px rgba(0,255,247,0.3);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp { from {opacity:0; transform:translateY(50px);} to {opacity:1; transform:translateY(0);} }
+@keyframes floatCard { from {transform:translateY(0);} to {transform:translateY(-5px);} }
+
+/* ===== ICONS ===== */
+.icon { font-style: normal; margin-right: 5px; }
+
+/* ===== RESPONSIVE HEADER ===== */
+@media (max-width:768px) {
+    .header-content { flex-direction: column; align-items:flex-start; gap:1rem; }
+    nav ul { flex-direction: column; gap:0.5rem; align-items:flex-start; width:100%; }
+    .logo { margin-bottom:0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container header-content">
+        <h1 class="logo">🎮 Gamer's Vault</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html"><span class="icon">🏠</span>Home</a></li>
+                <li><a href="products.html"><span class="icon">🏷️</span>Products</a></li>
+                <li><a href="register.html"><span class="icon">🔐</span>Register/Login</a></li>
+                <li><a href="cart.html" class="active"><span class="icon">🛒</span>Cart</a></li>
+                <li><a href="contact.html"><span class="icon">📧</span>Contact</a></li>
+                <li><a href="about.html"><span class="icon">💡</span>About</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="cart-section">
+        <div class="container">
+            <h2>Your Shopping Cart</h2>
+            <div class="cart-items" id="cart-items-container">
+                <!-- Example cart card -->
+                <div class="cart-card">
+                    <img src="images/roblox.png" alt="Roblox Card">
+                    <h4>Roblox Gift Card</h4>
+                    <p>Access millions of worlds!</p>
+                    <p class="price">$25.00</p>
+                    <button class="remove-button" onclick="removeFromCart(this)">Remove</button>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <h3>Total: <span id="cart-total">$25.00</span></h3>
+                <button class="cta-button neon-green checkout-button" onclick="checkoutSimulation()">Proceed to Checkout</button>
+                <button class="cta-button clear-button" onclick="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Gamer's Vault. All rights reserved. | Simple, Secure, Speedy.</p>
+    </div>
+</footer>
+
+<script>
+function removeFromCart(btn){
+    const card = btn.parentElement;
+    card.remove();
+    updateTotal();
+}
+
+function updateTotal(){
+    let total = 0;
+    document.querySelectorAll('.cart-card .price').forEach(p=>{
+        total += parseFloat(p.textContent.replace('$',''));
+    });
+    document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+}
+
+function clearCart(){
+    document.getElementById('cart-items-container').innerHTML = '<p>Your cart is currently empty. Start shopping now!</p>';
+    updateTotal();
+}
+
+function checkoutSimulation(){
+    alert('Checkout simulation: Thank you for your purchase!');
+}
+</script>
+
+</body>
+</html>

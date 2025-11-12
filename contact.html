@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamer's Vault - Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* === Reset & Global === */
+* { box-sizing: border-box; margin:0; padding:0; font-family:'Roboto', sans-serif; }
+body {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background: linear-gradient(270deg,#0f0c29,#302b63,#24243e);
+    background-size:600% 600%;
+    animation: gradientBG 15s ease infinite;
+    color:#fff;
+}
+@keyframes gradientBG{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 2rem; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+    box-shadow:0 0 15px rgba(0,255,247,0.3);
+}
+.logo { font-family:'Orbitron', sans-serif; font-size:1.8rem; color:#00fff7; text-shadow:0 0 10px #00fff7; }
+nav ul { display:flex; gap:1.5rem; list-style:none; }
+nav ul li a { color:#fff; transition:0.3s; }
+nav ul li a.active, nav ul li a:hover { color:#00fff7; text-shadow:0 0 8px #00fff7; }
+
+/* === Main Content === */
+main { flex:1; display:flex; justify-content:center; align-items:flex-start; padding:4rem 0; }
+.container {
+    width:900px; max-width:95%; display:grid; grid-template-columns:1fr 1fr; gap:3rem;
+}
+
+/* === Form & Map Styles === */
+.contact-form-container, .map-container {
+    background: rgba(255,255,255,0.05);
+    border:2px solid rgba(0,255,247,0.5);
+    border-radius:20px;
+    backdrop-filter: blur(15px);
+    padding:2rem;
+    box-shadow:0 0 20px rgba(0,255,247,0.3);
+    transition:0.5s ease;
+}
+.contact-form-container:hover, .map-container:hover { box-shadow:0 0 40px rgba(0,255,247,0.7); transform: translateY(-5px); }
+
+h2 { font-family:'Orbitron', sans-serif; color:#00fff7; text-align:center; margin-bottom:1rem; text-shadow:0 0 8px #00fff7; }
+
+.form-group { margin-bottom:1rem; }
+label { display:block; margin-bottom:0.3rem; color:#00fff7; font-weight:700; }
+input, textarea { width:100%; padding:0.8rem 1rem; border-radius:12px; border:none; background: rgba(0,255,247,0.05); color:#fff; outline:none; font-size:1rem; }
+input:focus, textarea:focus { box-shadow:0 0 10px #00fff7; }
+
+.cta-button { display:block; width:100%; padding:0.9rem; border:none; border-radius:12px; font-family:'Orbitron', sans-serif; font-size:1rem; cursor:pointer; transition:0.4s; margin-top:0.5rem; }
+.neon-red { background:#ff004f; box-shadow:0 0 10px #ff004f,0 0 20px #ff004f; color:#fff; }
+.neon-red:hover { box-shadow:0 0 20px #ff004f,0 0 40px #ff004f; transform:scale(1.05); }
+
+.map-container iframe { width:100%; height:400px; border-radius:12px; border:0; display:block; }
+
+/* === Footer === */
+footer {
+    text-align:center;
+    padding:2rem;
+    font-size:1rem;
+    color:#00fff7;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 15px rgba(0,255,247,0.3);
+    flex-shrink:0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🎮 Gamer's Vault</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="products.html">🏷️ Products</a></li>
+            <li><a href="register.html">🔐 Register/Login</a></li>
+            <li><a href="cart.html">🛒 Cart</a></li>
+            <li><a href="contact.html" class="active">📧 Contact</a></li>
+            <li><a href="about.html">💡 About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+<div class="container">
+    <div class="contact-form-container">
+        <h2>Get in Touch</h2>
+        <form onsubmit="event.preventDefault(); alert('Message sent! We will respond within 24 hours.');">
+            <div class="form-group">
+                <label for="contact-name">Name</label>
+                <input type="text" id="contact-name" required>
+            </div>
+            <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" required>
+            </div>
+            <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="cta-button neon-red">Send Message</button>
+        </form>
+    </div>
+
+    <div class="map-container">
+        <h2>Our Location</h2>
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3580.393272907121!2d50.161144199999995!3d26.1838822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e49dc98aa0f4b49%3A0x14d94bf8bbae2198!2sInternational%20Technical%20Female%20College%20at%20Alkhobar!5e0!3m2!1sen!2ssa!4v1762874326336!5m2!1sen!2ssa" 
+            allowfullscreen="" 
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            aria-label="Google Map of International Technical Female College at Alkhobar">
+        </iframe>
+    </div>
+</div>
+</main>
+
+<footer>
+    &copy; 2025 Gamer's Vault. All rights reserved. | Simple, Secure, Speedy.
+</footer>
+
+</body>
+</html>

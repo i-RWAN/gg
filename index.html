@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamer's Vault - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; font-family:'Roboto', sans-serif; }
+body {
+    min-height:100vh;
+    background: linear-gradient(270deg, #0f0c29, #302b63, #24243e);
+    background-size: 600% 600%;
+    animation: gradientBG 15s ease infinite;
+    color:#fff;
+}
+@keyframes gradientBG {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 2rem; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+    box-shadow:0 0 15px rgba(0,255,247,0.3);
+}
+.logo { font-family:'Orbitron', sans-serif; font-size:1.8rem; color:#00fff7; text-shadow:0 0 10px #00fff7; }
+nav ul { display:flex; gap:1.5rem; list-style:none; flex-wrap:wrap; }
+nav ul li a { color:#fff; transition:0.3s; }
+nav ul li a.active, nav ul li a:hover { color:#00fff7; text-shadow:0 0 8px #00fff7; }
+
+.container { width:95%; max-width:1200px; margin:auto; }
+
+.hero-section {
+    text-align:center; padding:6rem 1rem; 
+    animation: fadeInUp 1s ease forwards;
+}
+.hero-section h2 { 
+    font-family:'Orbitron', sans-serif; font-size:2.5rem; color:#00fff7; 
+    text-shadow:0 0 20px #00fff7; margin-bottom:1rem; 
+    animation: neonPulse 1.5s infinite alternate;
+}
+.hero-section p { font-size:1.1rem; margin-bottom:2rem; color:#ccc; }
+.cta-button {
+    padding:1rem 2rem; border:none; border-radius:15px; font-family:'Orbitron', sans-serif; font-size:1rem; 
+    cursor:pointer; background:#00fff7; color:#000; box-shadow:0 0 20px #00fff7,0 0 40px #00fff7;
+    transition:0.4s;
+}
+.cta-button:hover { transform:scale(1.05); box-shadow:0 0 30px #00fff7,0 0 60px #00fff7; }
+.pulse-effect { animation: pulse 2s infinite; }
+
+@keyframes pulse {
+    0% { transform:scale(1); box-shadow:0 0 20px #00fff7,0 0 40px #00fff7; }
+    50% { transform:scale(1.05); box-shadow:0 0 30px #00fff7,0 0 60px #00fff7; }
+    100% { transform:scale(1); box-shadow:0 0 20px #00fff7,0 0 40px #00fff7; }
+}
+@keyframes neonPulse {0%{text-shadow:0 0 5px #00fff7,0 0 10px #00fff7;}100%{text-shadow:0 0 20px #00fff7,0 0 40px #00fff7;}}
+@keyframes fadeInUp { from {opacity:0; transform:translateY(50px);} to {opacity:1; transform:translateY(0);} }
+
+.featured-cards { padding:3rem 0; }
+.featured-cards h3 { font-family:'Orbitron', sans-serif; color:#00fff7; text-shadow:0 0 8px #00fff7; text-align:center; margin-bottom:2rem; }
+
+.card-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap:1.5rem;
+    justify-items:center;
+}
+.product-card {
+    width:100%; background: rgba(255,255,255,0.05); border:2px solid rgba(0,255,247,0.5);
+    backdrop-filter: blur(15px); border-radius:20px; box-shadow:0 0 20px rgba(0,255,247,0.3);
+    text-align:center; padding-bottom:1rem; transition: transform 0.3s, box-shadow 0.3s; animation: fadeInUp 1s ease forwards;
+}
+.product-card:hover { transform: translateY(-5px); box-shadow:0 0 30px rgba(0,255,247,0.6); }
+.product-card img { width:100%; height:auto; border-bottom:2px solid rgba(0,255,247,0.5); }
+.product-card h4 { font-family:'Orbitron', sans-serif; color:#00fff7; text-shadow:0 0 8px #00fff7; margin:0.5rem 0; }
+.product-card p { color:#ccc; margin:0.3rem 0; }
+.price { font-weight:bold; color:#fff; margin-bottom:0.5rem; }
+.buy-button { padding:0.7rem 1rem; border:none; border-radius:12px; font-family:'Orbitron', sans-serif; cursor:pointer; font-size:1rem; margin-bottom:0.5rem; transition:0.4s; }
+.neon-blue { background:#00fff7; color:#000; box-shadow:0 0 10px #00fff7,0 0 20px #00fff7; }
+.neon-blue:hover { box-shadow:0 0 20px #00fff7,0 0 40px #00fff7; transform:scale(1.05); }
+.neon-red { background:#ff004f; color:#fff; box-shadow:0 0 10px #ff004f,0 0 20px #ff004f; }
+.neon-red:hover { box-shadow:0 0 20px #ff004f,0 0 40px #ff004f; transform:scale(1.05); }
+.neon-green { background:#00ff90; color:#000; box-shadow:0 0 10px #00ff90,0 0 20px #00ff90; }
+.neon-green:hover { box-shadow:0 0 20px #00ff90,0 0 40px #00ff90; transform:scale(1.05); }
+
+footer { text-align:center; padding:1.5rem; font-size:0.9rem; color:#00fff7; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); box-shadow:0 0 10px rgba(0,255,247,0.3); }
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1 class="logo">🎮 Gamer's Vault</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active"><span class="icon">🏠</span>Home</a></li>
+                <li><a href="products.html"><span class="icon">🏷️</span>Products</a></li>
+                <li><a href="register.html"><span class="icon">🔐</span>Register/Login</a></li>
+                <li><a href="cart.html"><span class="icon">🛒</span>Cart</a></li>
+                <li><a href="contact.html"><span class="icon">📧</span>Contact</a></li>
+                <li><a href="about.html"><span class="icon">💡</span>About</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+<section class="hero-section">
+    <div class="container">
+        <h2>Recharge Your Game. Dominate the Arena.</h2>
+        <p>The fastest and most reliable source for your digital game charge cards. Instant delivery for <strong>Roblox</strong>, <strong>Call of Duty</strong>, and <strong>PUBG</strong>.</p>
+        <a href="products.html" class="cta-button pulse-effect">View All Cards Now</a>
+    </div>
+</section>
+
+<section class="featured-cards">
+    <div class="container">
+        <h3>🔥 Featured Game Cards</h3>
+        <div class="card-grid">
+            <div class="product-card">
+                <img src="images/roblox.png" alt="Roblox Card">
+                <h4>Roblox Gift Card</h4>
+                <p>Access millions of worlds!</p>
+                <p class="price">$25.00</p>
+                <button class="buy-button neon-blue" onclick="addToCart('Roblox Card', 25.00)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/cod.png" alt="COD Points Card">
+                <h4>COD Points Card</h4>
+                <p>Unlock gear and battle passes.</p>
+                <p class="price">$50.00</p>
+                <button class="buy-button neon-red" onclick="addToCart('COD Points Card', 50.00)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/pubg.png" alt="PUBG UC Card">
+                <h4>PUBG UC Card</h4>
+                <p>Get your Unknown Cash (UC).</p>
+                <p class="price">$30.00</p>
+                <button class="buy-button neon-green" onclick="addToCart('PUBG UC Card', 30.00)">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Gamer's Vault. All rights reserved. | Simple, Secure, Speedy.</p>
+    </div>
+</footer>
+
+<script>
+function addToCart(name, price) {
+    alert(name + " added to cart for $" + price.toFixed(2));
+}
+</script>
+</body>
+</html>
